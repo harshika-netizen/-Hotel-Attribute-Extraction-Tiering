@@ -1,0 +1,55 @@
+project:
+  random_seed: 42
+  review_text_column: "Review"
+  review_rating_column: "Rating"
+  reviews_per_hotel_bucket: 25
+  max_reviews: null
+
+attributes:
+  - room_size
+  - wifi_quality
+  - cleanliness
+  - location_accessibility
+  - staff_service
+
+labeling:
+  provider_env: "LLM_PROVIDER"  # env value: huggingface | openai
+  api_mode: "openai_compatible"  # tgi | openai_compatible
+  model: "meta-llama/Llama-3.1-8B-Instruct:novita"
+  endpoint_url_env: "HF_ENDPOINT_URL"
+  api_token_env: "HF_API_TOKEN"
+  openai_api_key_env: "OPENAI_API_KEY"
+  openai_model_env: "OPENAI_MODEL"
+  openai_base_url_env: "OPENAI_BASE_URL"
+  temperature: 0.1
+  max_new_tokens: 700
+  timeout_seconds: 60
+  max_retries: 2
+  retry_backoff_seconds: 1.5
+  fail_on_error: true
+  num_workers: 8
+  batch_size: 1
+  limit_sentences: 2500
+
+training:
+  test_size: 0.2
+  min_samples_per_attribute: 80
+  max_features: 40000
+  ngram_range: [1, 2]
+
+tiering:
+  min_evidence_sentences: 4
+  contradiction_threshold: 0.35
+  tiers:
+    sentiment:
+      elite: 0.75
+      superior: 0.55
+      premium: 0.40
+    room_size:
+      elite: 320
+      superior: 250
+      premium: 180
+    location_accessibility:
+      elite: 0.75
+      superior: 0.55
+      premium: 0.40
